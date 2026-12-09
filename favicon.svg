@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#151311"/>
+  <text x="14" y="45" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#F5F3EC">a</text>
+  <g transform="translate(45, 22)">
+    <line x1="-8" y1="0" x2="8" y2="0" stroke="#BF431E" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="0" y1="-8" x2="0" y2="8" stroke="#BF431E" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="-5.6" y1="-5.6" x2="5.6" y2="5.6" stroke="#BF431E" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="5.6" y1="-5.6" x2="-5.6" y2="5.6" stroke="#BF431E" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>
