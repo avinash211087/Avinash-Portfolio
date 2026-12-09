@@ -719,8 +719,8 @@
 
       gsap.utils.toArray('.dossier-card, .work-case, .play-card, .horizon-step, .mesa-calibration, .contact-card').forEach(function (el) {
         gsap.from(el, {
-          y: 36, opacity: 0, duration: 0.85, ease: 'expo.out', clearProps: 'transform',
-          scrollTrigger: { trigger: el, start: 'top 89%', once: true }
+          y: 28, opacity: 0, duration: 0.75, ease: 'expo.out', clearProps: 'all',
+          scrollTrigger: { trigger: el, start: 'top 98%', once: true }
         });
       });
 
@@ -875,7 +875,26 @@
       }, 1.36);
   }
 
+  function initEagerImages() {
+    var refreshTimer = null;
+    function bumpRefresh() {
+      if (typeof window.ScrollTrigger === 'undefined') return;
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(function () { window.ScrollTrigger.refresh(); }, 120);
+    }
+    document.querySelectorAll('img').forEach(function (img) {
+      img.loading = 'eager';
+      if (img.complete) return;
+      img.addEventListener('load', bumpRefresh, { once: true });
+      img.addEventListener('error', bumpRefresh, { once: true });
+    });
+    var extra = new Image();
+    extra.src = 'assets/pitch.jpg';
+    window.addEventListener('load', bumpRefresh, { once: true });
+  }
+
   window.addEventListener('DOMContentLoaded', function () {
+    initEagerImages();
     init3DScene();
     initCursor();
     init3DTilt();
